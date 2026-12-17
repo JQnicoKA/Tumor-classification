@@ -1,0 +1,12 @@
+# Environnement
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# Modèles entraînés (trop lourds pour GitHub, à régénérer avec les notebooks)
+models/
+
+# Suivi d'expériences
+wandb/
