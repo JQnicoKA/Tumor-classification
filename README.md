@@ -6,6 +6,8 @@ Reconnaître le type d'une tumeur du poumon à partir d'une image de scanner tho
 
 **[Essayer l'application en ligne](https://classification-tumeurs.streamlit.app)** : choisissez un scanner et comparez les prédictions des 12 modèles.
 
+[![Capture de l'application](assets/Capture_streamlit_poumons.png)](https://classification-tumeurs.streamlit.app)
+
 ## Le problème
 
 Le cancer du poumon prend plusieurs formes, qui ne se soignent pas de la même façon. À partir d'une coupe de scanner, le modèle doit choisir entre quatre classes :
