@@ -19,3 +19,7 @@ LABELS = [CLASS_LABELS[c] for c in CLASSES]
 ML_IMAGE_SIZE = (100, 100)  # (largeur, hauteur), modèles de ML classique
 DL_IMAGE_SIZE = (224, 224)  # (largeur, hauteur), réseaux de neurones
 SEED = 42
+
+# Release GitHub contenant les modèles entraînés : l'application y télécharge ceux
+# qui manquent dans models/.
+MODELS_URL = "https://github.com/JQnicoKA/Tumor-classification/releases/download/modeles-v1"

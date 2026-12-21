@@ -1,13 +1,15 @@
-# numpy < 2 : requis par PyTorch 2.2, dernière version disponible sur Mac Intel
-numpy<2
+# Versions figées : les modèles .joblib ne se rechargent qu'avec les versions
+# utilisées pour les entraîner.
+numpy==1.26.4
+scikit-learn==1.6.1
+xgboost==2.1.4
+joblib
 pandas
 pillow
 matplotlib
-scikit-learn
 scipy
-xgboost
-joblib
+# torch 2.2 : dernière version disponible sur Mac Intel
 torch>=2.2
 torchvision>=0.17
-streamlit
+streamlit==1.50.0
 jupyter

@@ -8,13 +8,13 @@ from PIL import UnidentifiedImageError
 
 from src.config import CLASS_LABELS, CLASSES, DATA_DIR, LABELS
 from src.data import open_image
-from src.inference import available_models, load_model, predict
+from src.inference import load_model, predict
 from src.models import MODEL_NAMES
 
 st.set_page_config(page_title="Classification de tumeurs pulmonaires", page_icon="🫁", layout="wide")
 
 
-@st.cache_resource(show_spinner="Chargement du modèle...", max_entries=3)
+@st.cache_resource(show_spinner="Chargement du modèle (téléchargé à la première utilisation)...", max_entries=4)
 def get_model(key):
     return load_model(key)
 
@@ -77,16 +77,12 @@ def show_all(keys, image):
 
 st.title("🫁 Classification de tumeurs pulmonaires")
 
-keys = available_models()
+keys = list(MODEL_NAMES)
 with st.sidebar:
     image, true_class = choose_image()
-    if keys:
-        mode = st.radio("Mode", ["Un modèle", "Comparer tous les modèles"])
-        if mode == "Un modèle":
-            selected = st.selectbox("Modèle", keys, format_func=MODEL_NAMES.get)
-
-if not keys:
-    st.warning("Aucun modèle entraîné dans `models/`. Exécutez d'abord un notebook de `notebooks/`.")
+    mode = st.radio("Mode", ["Un modèle", "Comparer tous les modèles"])
+    if mode == "Un modèle":
+        selected = st.selectbox("Modèle", keys, format_func=MODEL_NAMES.get)
 
 if image is None:
     st.info("Choisissez une image dans le panneau de gauche.")
@@ -97,7 +93,10 @@ else:
         if true_class:
             st.write(f"Classe réelle : **{CLASS_LABELS[true_class]}**")
     with right:
-        if keys and mode == "Un modèle":
-            show_single(selected, image)
-        elif keys:
-            show_all(keys, image)
+        try:
+            if mode == "Un modèle":
+                show_single(selected, image)
+            else:
+                show_all(keys, image)
+        except OSError as error:
+            st.error(f"Impossible de charger le modèle : {error}")

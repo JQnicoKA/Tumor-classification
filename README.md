@@ -117,7 +117,7 @@ Une carte graphique est utilisée si elle est disponible (CUDA ou Mac). Sans ell
 streamlit run app.py
 ```
 
-L'application classe une image du jeu de test ou une image importée, avec un seul modèle ou tous à la fois. Elle propose les modèles présents dans `models/` : il suffit d'en avoir entraîné un.
+L'application classe une image du jeu de test ou une image importée, avec un seul modèle ou tous à la fois. Inutile d'entraîner les modèles pour la lancer : ceux qui manquent dans `models/` sont téléchargés depuis la [release GitHub](https://github.com/JQnicoKA/Tumor-classification/releases/tag/modeles-v1) à leur première utilisation.
 
 ### Organisation du projet
 
