@@ -70,14 +70,11 @@ L'accuracy équilibrée est la moyenne des taux de réussite de chaque classe : 
 ![Comparaison des modèles](results/comparaison.png)
 
 - **Le préentraînement fait la différence.** Les six réseaux préentraînés dépassent 85 %, alors que le CNN entraîné depuis zéro reste au niveau des modèles classiques.
-- **Les pixels bruts ne suffisent pas.** Répondre toujours « adénocarcinome » donnerait déjà 41,7 % d'accuracy : les modèles classiques font à peine mieux, voire moins bien.
 - **Le meilleur modèle confond surtout les cancers entre eux.** Sur ses 21 erreurs, EfficientNetV2-S prend 12 adénocarcinomes pour des carcinomes à grandes cellules. Il ne classe aucune tumeur comme normale.
 
 ### Limites
 
 - Le jeu de données est petit : quelques images suffisent à faire bouger les scores, et chaque modèle n'a été entraîné qu'une fois. Les petits écarts entre réseaux ne sont donc pas significatifs.
-- Les scanners normaux sont en moyenne plus grands que les autres. Ils pourraient venir d'une source différente, qu'un modèle peut apprendre à reconnaître au lieu de la tumeur.
-- Les images ne sont pas reliées à des patients : plusieurs coupes d'une même personne peuvent se trouver dans des jeux différents.
 
 ## Pour aller plus loin
 
