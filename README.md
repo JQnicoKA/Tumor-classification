@@ -2,6 +2,10 @@
 
 Reconnaître le type d'une tumeur du poumon à partir d'une image de scanner thoracique, en comparant 12 modèles de machine learning et de deep learning.
 
+[![Ouvrir l'application](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://classification-tumeurs.streamlit.app)
+
+**[Essayer l'application en ligne](https://classification-tumeurs.streamlit.app)** : choisissez un scanner et comparez les prédictions des 12 modèles.
+
 ## Le problème
 
 Le cancer du poumon prend plusieurs formes, qui ne se soignent pas de la même façon. À partir d'une coupe de scanner, le modèle doit choisir entre quatre classes :
