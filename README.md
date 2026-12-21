@@ -4,7 +4,7 @@ Reconnaître le type d'une tumeur du poumon à partir d'une image de scanner tho
 
 [![Ouvrir l'application](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://classification-tumeurs.streamlit.app)
 
-**[Essayer l'application en ligne](https://classification-tumeurs.streamlit.app)** : choisissez un scanner et comparez les prédictions des 12 modèles.
+**[Essayer l'application en ligne](https://classification-tumeurs.streamlit.app)**
 
 [![Capture de l'application](assets/Capture_streamlit_poumons.png)](https://classification-tumeurs.streamlit.app)
 
