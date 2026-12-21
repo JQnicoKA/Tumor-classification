@@ -65,8 +65,8 @@ class TransferModel(nn.Module):
     def __init__(self, key, pretrained):
         super().__init__()
         options = {}
-        if key == "googleNet":
-            # Mêmes options avec ou sans poids, pour pouvoir recharger le modèle entraîné.
+        if key == "googleNet" and not pretrained:
+            # Reproduit la configuration que torchvision applique avec les poids ImageNet.
             options = {"aux_logits": False, "transform_input": True, "init_weights": False}
         self.backbone = BACKBONES[key](weights="DEFAULT" if pretrained else None, **options)
         self.head = nn.Linear(1000, len(CLASSES))

@@ -2,8 +2,6 @@
 
 Reconnaître le type d'une tumeur du poumon à partir d'une image de scanner thoracique, en comparant 12 modèles de machine learning et de deep learning.
 
-> Projet pédagogique : les prédictions ne constituent en aucun cas un avis médical.
-
 ## Le problème
 
 Le cancer du poumon prend plusieurs formes, qui ne se soignent pas de la même façon. À partir d'une coupe de scanner, le modèle doit choisir entre quatre classes :
@@ -44,13 +42,34 @@ L'analyse complète est dans [`00_exploration.ipynb`](notebooks/00_exploration.i
 
 ## Les résultats
 
-<!-- À compléter après l'entraînement : tableau affiché par notebooks/comparaison.ipynb,
-     puis graphique : ![Comparaison des modèles](results/comparaison.png) -->
-*Modèles en cours de réentraînement sur les données sans doublons, résultats à venir.*
+Scores sur les 288 images de test, jamais vues pendant l'entraînement :
+
+| Modèle | Type | Accuracy | Accuracy équilibrée | F1 macro |
+|---|---|---|---|---|
+| **EfficientNetV2-S** | Deep learning | **92,7 %** | **94,4 %** | **93,2 %** |
+| DenseNet121 | Deep learning | 90,3 % | 91,8 % | 92,0 % |
+| ResNet34 | Deep learning | 88,9 % | 91,1 % | 90,9 % |
+| GoogleNet | Deep learning | 86,5 % | 88,0 % | 88,1 % |
+| VGG16 | Deep learning | 86,1 % | 87,2 % | 86,5 % |
+| ResNeXt50 | Deep learning | 85,1 % | 86,6 % | 85,7 % |
+| XGBoost | ML classique | 53,5 % | 61,5 % | 60,8 % |
+| Régression logistique | ML classique | 46,2 % | 49,0 % | 43,9 % |
+| CNN simple | Deep learning | 44,8 % | 56,6 % | 50,7 % |
+| Random Forest | ML classique | 44,1 % | 51,1 % | 52,1 % |
+| KNN | ML classique | 39,6 % | 45,8 % | 47,4 % |
+| K-Means | ML classique | 25,7 % | 27,0 % | 16,2 % |
+
+L'accuracy équilibrée est la moyenne des taux de réussite de chaque classe : elle évite qu'une classe plus fréquente domine le score.
+
+![Comparaison des modèles](results/comparaison.png)
+
+- **Le préentraînement fait la différence.** Les six réseaux préentraînés dépassent 85 %, alors que le CNN entraîné depuis zéro reste au niveau des modèles classiques.
+- **Les pixels bruts ne suffisent pas.** Répondre toujours « adénocarcinome » donnerait déjà 41,7 % d'accuracy : les modèles classiques font à peine mieux, voire moins bien.
+- **Le meilleur modèle confond surtout les cancers entre eux.** Sur ses 21 erreurs, EfficientNetV2-S prend 12 adénocarcinomes pour des carcinomes à grandes cellules. Il ne classe aucune tumeur comme normale.
 
 ### Limites
 
-- Le jeu de données est petit : quelques images suffisent à faire bouger les scores.
+- Le jeu de données est petit : quelques images suffisent à faire bouger les scores, et chaque modèle n'a été entraîné qu'une fois. Les petits écarts entre réseaux ne sont donc pas significatifs.
 - Les scanners normaux sont en moyenne plus grands que les autres. Ils pourraient venir d'une source différente, qu'un modèle peut apprendre à reconnaître au lieu de la tumeur.
 - Les images ne sont pas reliées à des patients : plusieurs coupes d'une même personne peuvent se trouver dans des jeux différents.
 
@@ -68,7 +87,13 @@ source .venv/bin/activate        # Windows : .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Sur Mac, XGBoost a aussi besoin d'OpenMP : `brew install libomp`.
+Sur Mac, XGBoost a aussi besoin d'OpenMP : `brew install libomp`. Sur un Mac Intel, Homebrew risque de le compiler longuement. On peut utiliser à la place la copie fournie avec scikit-learn :
+
+```bash
+SP=$(python -c "import site; print(site.getsitepackages()[0])")
+install_name_tool -add_rpath @loader_path/../../sklearn/.dylibs "$SP/xgboost/lib/libxgboost.dylib"
+codesign -f -s - "$SP/xgboost/lib/libxgboost.dylib"
+```
 
 ### Générer les modèles
 
@@ -84,7 +109,7 @@ On peut aussi en exécuter un sans l'ouvrir :
 jupyter nbconvert --to notebook --execute --inplace notebooks/googleNet.ipynb
 ```
 
-Une carte graphique est utilisée si elle est disponible (CUDA ou Mac). Les poids préentraînés sont téléchargés à la première exécution. Une fois les modèles entraînés, `comparaison.ipynb` produit le tableau et le graphique des résultats.
+Une carte graphique est utilisée si elle est disponible (CUDA ou Mac). Sans elle, les réseaux de neurones peuvent être entraînés sur Google Colab. Les poids préentraînés sont téléchargés à la première exécution. Une fois les modèles entraînés, `comparaison.ipynb` produit le tableau et le graphique des résultats.
 
 ### Lancer l'application
 

@@ -76,7 +76,6 @@ def show_all(keys, image):
 
 
 st.title("🫁 Classification de tumeurs pulmonaires")
-st.caption("Projet pédagogique : ces prédictions ne constituent en aucun cas un avis médical.")
 
 keys = available_models()
 with st.sidebar:

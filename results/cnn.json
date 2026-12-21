@@ -1,0 +1,12 @@
+{
+  "valid": {
+    "accuracy": 0.7385,
+    "balanced_accuracy": 0.7089,
+    "macro_f1": 0.7425
+  },
+  "test": {
+    "accuracy": 0.4479,
+    "balanced_accuracy": 0.566,
+    "macro_f1": 0.5075
+  }
+}
