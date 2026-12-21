@@ -81,7 +81,8 @@ L'accuracy équilibrée est la moyenne des taux de réussite de chaque classe : 
 
 ## Pour aller plus loin
 
-### Installation
+<details>
+<summary><b>Installation</b></summary>
 
 Il faut Python 3.9 à 3.12.
 
@@ -101,7 +102,10 @@ install_name_tool -add_rpath @loader_path/../../sklearn/.dylibs "$SP/xgboost/lib
 codesign -f -s - "$SP/xgboost/lib/libxgboost.dylib"
 ```
 
-### Générer les modèles
+</details>
+
+<details>
+<summary><b>Générer les modèles</b></summary>
 
 Les modèles entraînés sont trop lourds pour GitHub. Chaque notebook en entraîne un, l'enregistre dans `models/` et écrit ses scores dans `results/` :
 
@@ -117,7 +121,10 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/googleNet.ipynb
 
 Une carte graphique est utilisée si elle est disponible (CUDA ou Mac). Sans elle, les réseaux de neurones peuvent être entraînés sur Google Colab. Les poids préentraînés sont téléchargés à la première exécution. Une fois les modèles entraînés, `comparaison.ipynb` produit le tableau et le graphique des résultats.
 
-### Lancer l'application
+</details>
+
+<details>
+<summary><b>Lancer l'application</b></summary>
 
 ```bash
 streamlit run app.py
@@ -125,14 +132,18 @@ streamlit run app.py
 
 L'application classe une image du jeu de test ou une image importée, avec un seul modèle ou tous à la fois. Inutile d'entraîner les modèles pour la lancer : ceux qui manquent dans `models/` sont téléchargés depuis la [release GitHub](https://github.com/JQnicoKA/Tumor-classification/releases/tag/modeles-v1) à leur première utilisation.
 
-### Organisation du projet
+</details>
+
+<details>
+<summary><b>Organisation du projet</b></summary>
 
 ```
 ├── app.py               Application Streamlit
+├── assets/              Capture de l'application
 ├── data/                Images (train, valid, test)
 ├── notebooks/           Exploration, un notebook par modèle, comparaison
 ├── results/             Scores et graphique (créé par les notebooks)
-├── models/              Modèles entraînés (créé par les notebooks, hors git)
+├── models/              Modèles entraînés (créés par les notebooks ou téléchargés, hors git)
 └── src/
     ├── config.py        Chemins, classes, tailles d'image
     ├── data.py          Chargement, doublons, prétraitement
@@ -140,3 +151,5 @@ L'application classe une image du jeu de test ou une image importée, avec un se
     ├── training.py      Entraînement et évaluation
     └── inference.py     Prédiction, utilisée par l'application
 ```
+
+</details>
