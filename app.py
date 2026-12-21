@@ -2,11 +2,13 @@
 
 Lancement : streamlit run app.py
 """
+import json
+
 import pandas as pd
 import streamlit as st
 from PIL import UnidentifiedImageError
 
-from src.config import CLASS_LABELS, CLASSES, DATA_DIR, LABELS
+from src.config import CLASS_LABELS, CLASSES, DATA_DIR, LABELS, RESULTS_DIR
 from src.data import open_image
 from src.inference import load_model, predict
 from src.models import MODEL_NAMES
@@ -17,6 +19,16 @@ st.set_page_config(page_title="Classification de tumeurs pulmonaires", page_icon
 @st.cache_resource(show_spinner="Chargement du modèle (téléchargé à la première utilisation)...", max_entries=4)
 def get_model(key):
     return load_model(key)
+
+
+def best_model(keys):
+    """Modèle avec la meilleure accuracy de test, d'après results/."""
+    scores = {}
+    for key in keys:
+        path = RESULTS_DIR / f"{key}.json"
+        if path.exists():
+            scores[key] = json.loads(path.read_text())["test"]["accuracy"]
+    return max(scores, key=scores.get) if scores else keys[0]
 
 
 def choose_image():
@@ -82,7 +94,7 @@ with st.sidebar:
     image, true_class = choose_image()
     mode = st.radio("Mode", ["Un modèle", "Comparer tous les modèles"])
     if mode == "Un modèle":
-        selected = st.selectbox("Modèle", keys, format_func=MODEL_NAMES.get)
+        selected = st.selectbox("Modèle", keys, index=keys.index(best_model(keys)), format_func=MODEL_NAMES.get)
 
 if image is None:
     st.info("Choisissez une image dans le panneau de gauche.")
